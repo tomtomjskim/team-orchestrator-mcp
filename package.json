@@ -60,6 +60,7 @@
       "cross-spawn": "7.1.2"
     },
     "fast-uri": "3.1.9",
-    "hono": "4.13.16"
+    "hono": "4.13.16",
+    "path-to-regexp": "8.4.0"
   }
 }
