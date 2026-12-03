@@ -115,14 +115,14 @@ export const MonitorRegisterInputSchema = z.object({
     path: z.string().optional().describe('File path or Prometheus path'),
     format: z.enum(['json', 'jsonl']).optional().describe('File format'),
     port: z.number().optional().describe('Prometheus port'),
-    headers: z.record(z.string()).optional().describe('OTLP headers'),
+    headers: z.record(z.string(), z.string()).optional().describe('OTLP headers'),
   }),
 });
 
 export const MonitorEmitInputSchema = z.object({
   type: z.string().describe('Custom event type'),
-  payload: z.any().describe('Event payload'),
-  metadata: z.record(z.any()).optional().describe('Additional metadata'),
+  payload: z.any().optional().describe('Event payload'),
+  metadata: z.record(z.string(), z.any()).optional().describe('Additional metadata'),
 });
 
 export const MonitorGetEventsInputSchema = z.object({
